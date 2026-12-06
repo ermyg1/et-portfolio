@@ -137,3 +137,25 @@
 .p-layout .card-premium :is(.text-muted-foreground,.text-secondary-foreground),.p-layout .resume-card .text-muted-foreground{color:#c9d7d6}
 .p-layout .card-premium .text-primary,.p-layout .resume-card .text-primary{color:#a6e8d1}
 @media(max-width:740px){.p-layout .p-hero{padding-top:40px;padding-bottom:48px}.p-hero h1{font-size:clamp(40px,9vw,66px)}.p-services .p-service{padding:18px 0}.p-services .p-service + .p-service{border-left:0;border-top:1px solid var(--p-border)}}
+
+/* Only project cards with a genuine destination get a full-card hit area. */
+.p-linked-card{position:relative;isolation:isolate}
+.p-card-link::after{content:'';position:absolute;inset:0;z-index:2;border-radius:inherit}
+.p-linked-card:focus-within{border-color:var(--p-lime)}
+.p-card-link:focus-visible{outline:2px solid var(--p-lime);outline-offset:3px;border-radius:3px}
+.p-linked-card:active{border-color:var(--p-lime);box-shadow:inset 0 0 0 2px #9beaaf8c}
+.p-card-link svg{flex:none}
+@media (hover:hover) and (pointer:fine){
+  .p-linked-card:hover{border-color:#84ccb3;box-shadow:0 10px 34px #070c1459}
+  .p-linked-card:hover .p-card-link{color:#f2ffdf}
+}
+@media (prefers-reduced-motion:no-preference){
+  .p-linked-card{transition:transform 150ms ease,border-color 150ms ease,box-shadow 150ms ease}
+  .p-card-link svg{transition:transform 150ms ease}
+  .p-linked-card:focus-within .p-card-link svg{transform:translate(2px,-2px)}
+  .p-linked-card:active{transform:scale(.988)}
+}
+@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+  .p-linked-card:hover:not(:active){transform:translateY(-3px)}
+  .p-linked-card:hover .p-card-link svg{transform:translate(2px,-2px)}
+}

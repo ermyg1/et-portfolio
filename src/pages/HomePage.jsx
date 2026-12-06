@@ -84,19 +84,19 @@ export default function HomePage() {
 
     <section className="p-section p-shell" id="projects" tabIndex={-1} aria-labelledby="portfolio-work">
       <div className="p-section-intro"><div><p className="p-eyebrow"><span/> 02 / SELECTED WORK</p><h2 id="portfolio-work">Built to be explored.</h2></div><p>Independent builds and unpaid practice projects. Each example shows a different part of the work.</p></div>
-      <article className="p-featured">
+      <article className="p-featured p-linked-card">
         <div className="p-featured-copy">
           <p className="p-tag">FEATURED · INDEPENDENT PROTOTYPE</p>
           <h3>E.T. Agent</h3>
           <p>What should happen when an AI plan changes after a person approves it? Explore how the demonstration blocks the revised plan and keeps the original decision on record.</p>
-          <a className="p-text-link" href="https://etagent.io/use-cases">Try the fictional demos <ArrowUpRight size={18} aria-hidden="true"/></a>
+          <a className="p-text-link p-card-link" href="https://etagent.io/use-cases">Try the fictional demos <ArrowUpRight size={18} aria-hidden="true"/></a>
           <small>No live customer data or real actions.</small>
         </div>
         <WorkVisual variant="agent"/>
       </article>
       <div className="p-projects">
-        <article className="p-project"><WorkVisual variant="tea"/><div><p className="p-tag">WEBSITE EXAMPLE · UNPAID</p><h3>Channón Tea</h3><p>An unpaid tea-brand website that introduces the brand and showcases its products.</p><a className="p-text-link" href="https://channontea.co.uk">View Channón Tea <ArrowUpRight size={17} aria-hidden="true"/></a></div></article>
-        <article className="p-project"><WorkVisual variant="media"/><div><p className="p-tag">WEBSITE EXAMPLE · UNPAID</p><h3>FYI Media Namibia</h3><p>A WordPress site with a custom theme, a promotional video and a campaign enquiry form.</p><a className="p-text-link" href="https://fyi-media.com/">View FYI Media Namibia <ArrowUpRight size={17} aria-hidden="true"/></a></div></article>
+        <article className="p-project p-linked-card"><WorkVisual variant="tea"/><div><p className="p-tag">WEBSITE EXAMPLE · UNPAID</p><h3>Channón Tea</h3><p>An unpaid tea-brand website that introduces the brand and showcases its products.</p><a className="p-text-link p-card-link" href="https://channontea.co.uk">View Channón Tea <ArrowUpRight size={17} aria-hidden="true"/></a></div></article>
+        <article className="p-project p-linked-card"><WorkVisual variant="media"/><div><p className="p-tag">WEBSITE EXAMPLE · UNPAID</p><h3>FYI Media Namibia</h3><p>A WordPress site with a custom theme, a promotional video and a campaign enquiry form.</p><a className="p-text-link p-card-link" href="https://fyi-media.com/">View FYI Media Namibia <ArrowUpRight size={17} aria-hidden="true"/></a></div></article>
       </div>
     </section>
 
