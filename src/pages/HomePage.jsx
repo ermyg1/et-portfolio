@@ -67,7 +67,7 @@ export default function HomePage() {
         <h1 id="portfolio-hero">Websites built to work. <em>AI built for human control.</em></h1>
         <p className="p-lead">I’m Ermias, an independent software developer in London. I build and maintain websites for small businesses and prototype AI workflows that keep people in charge.</p>
         <div className="p-actions">
-          <a className="p-button p-button--primary" href={`mailto:${EMAIL_ADDRESS}`}>Start a project <ArrowUpRight size={18} aria-hidden="true"/></a>
+          <a className="p-button p-button--primary" href="#contact">Start a project <ArrowDownRight size={18} aria-hidden="true"/></a>
           <Link className="p-button p-button--secondary" to="/#projects">See selected work <ArrowDownRight size={18} aria-hidden="true"/></Link>
         </div>
       </div>
