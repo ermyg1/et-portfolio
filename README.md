@@ -1,19 +1,32 @@
-# ET Portfolio
+# Ermias Tadesse — Professional Portfolio
 
-This repository contains the source code for my personal portfolio website.
+A responsive portfolio for selected software projects, website services and applied AI prototypes. Maintained by **Ermias Tadesse**.
 
-The site presents selected projects and work that reflect a focus on building dependable, well-structured web applications, with particular attention to clarity, control, and long-term maintainability.
+## Stack and structure
 
-## Tech Stack
+- React and React Router for the application and routes.
+- Vite for development and static builds; npm lockfile for reproducible dependencies.
+- Tailwind and component CSS for the layout; JSX for the application and TSX for Signal Core.
+- `src/pages`: home, blog and online CV. `src/components/home/SignalCore.tsx`: dependency-free SVG rendering of a perspective-projected 3D model.
+- `public/`: Apache routing, robots and sitemap assets.
 
-- React
-- Vite
-- Tailwind CSS
-- Framer Motion
+Signal Core rotates only on request using labelled, keyboard-operable buttons. It requires no WebGL, starts without animation, and provides angle feedback for assistive technology. The contact route is a standard email link, with a separate copy button and a fallback for unavailable clipboard access. The site does not require environment variables or a backend.
 
-## Local Development
+## Develop and verify
 
-Install dependencies:
+Use the Node version in `.nvmrc`.
 
-```bash
-npm install
+```sh
+npm ci
+npm run dev
+npm run build
+npm run preview
+```
+
+Exercise navigation, the rotation controls, mail link and clipboard fallback on desktop and mobile. Check keyboard focus, reduced motion, contrast, and direct requests to `/blog` and `/resume`. Keep third-party images, testimonials and identity details out of the site unless publication is approved.
+
+## Release and maintenance
+
+Deploy only the reviewed `dist/` to the existing Apache/Hostinger site. Back up and rehearse recovery of the current files first. Preserve `.htaccess` so routes resolve on direct entry. Verify the live build and enquiry link after publication; restore the saved previous build if the release fails.
+
+Project assets remain subject to the owner's rights and any stated third-party licences. Dependency licences are supplied with their respective packages.

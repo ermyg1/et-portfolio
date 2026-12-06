@@ -1,5 +1,4 @@
 import React from "react";
-import { motion } from "framer-motion";
 import { Calendar, Clock, Tag } from "lucide-react";
 
 const Blog = () => {
@@ -33,10 +32,10 @@ const Blog = () => {
   return (
     <div className="pt-32 pb-20">
       <div className="container mx-auto px-4">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
+        <div
+
+
+
           className="max-w-4xl mx-auto"
         >
           {/* HEADER */}
@@ -51,11 +50,11 @@ const Blog = () => {
           {/* POSTS */}
           <div className="space-y-8">
             {posts.map((post, index) => (
-              <motion.article
+              <article
                 key={index}
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.6, delay: index * 0.15 }}
+
+
+
                 className="card-premium p-6 cursor-default"
               >
                 <h2 className="text-2xl font-semibold mb-4 text-primary">
@@ -88,10 +87,10 @@ const Blog = () => {
                     </span>
                   ))}
                 </div>
-              </motion.article>
+              </article>
             ))}
           </div>
-        </motion.div>
+        </div>
       </div>
     </div>
   );

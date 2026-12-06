@@ -3,9 +3,8 @@ import { Bot, X, Briefcase, Download, Mail, FolderKanban } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import profileImage from "@/assets/profile.jpg";
-import resumePdf from "@/assets/Ermias_Tadesse_CV.pdf";
 
-const EMAIL_ADDRESS = "ermyg@hotmail.co.uk";
+import { EMAIL_ADDRESS } from "@/lib/contact";
 
 const Chatbot = () => {
   const [isOpen, setIsOpen] = useState(false);
@@ -40,10 +39,10 @@ const Chatbot = () => {
     },
     {
       id: "cv",
-      label: "Download CV",
+      label: "View online CV",
       icon: <Download className="h-4 w-4 mr-2" />,
       action: () => {
-        window.open(resumePdf, "_blank");
+        window.open("/resume", "_blank", "noopener,noreferrer");
         return "I’ve opened my CV in a new tab for you.";
       },
     },

@@ -1,6 +1,6 @@
 import React from "react";
 import { Routes, Route, useLocation } from "react-router-dom";
-import { AnimatePresence } from "framer-motion";
+import { AnimatePresence, MotionConfig } from "framer-motion";
 
 import Layout from "@/components/Layout";
 import HomePage from "@/pages/HomePage";
@@ -13,6 +13,7 @@ const App = () => {
 
   return (
     <>
+      <MotionConfig reducedMotion="user">
       <Layout>
         <AnimatePresence mode="wait">
           <Routes location={location} key={location.pathname}>
@@ -22,6 +23,7 @@ const App = () => {
           </Routes>
         </AnimatePresence>
       </Layout>
+      </MotionConfig>
       <Toaster />
     </>
   );

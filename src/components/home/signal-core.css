@@ -1,0 +1,20 @@
+.signal{margin:0;position:relative;min-width:0;overflow:hidden;border:1px solid #344644;background:#121b1d;color:#e5f4e8;box-shadow:0 34px 110px #0007;border-radius:14px}
+.signal-head{position:relative;z-index:1;display:flex;justify-content:space-between;gap:8px;padding:17px 20px;border-bottom:1px solid #344644;color:#a7c5bb;font:600 10px/1.4 var(--p-mono);letter-spacing:.13em}
+.signal-head i{display:inline-block;width:7px;height:7px;margin-right:5px;border-radius:50%;background:#d4fca4;box-shadow:0 0 12px #c8f99c8c}
+.signal-field{position:relative;overflow:hidden;min-height:0;background:radial-gradient(ellipse at 49% 46%,#244c48,#182c2f 41%,#10191e 74%)}
+.signal-field::before{content:'';position:absolute;inset:0;background:linear-gradient(#98d3cb15 1px,transparent 1px),linear-gradient(90deg,#98d3cb15 1px,transparent 1px);background-size:30px 30px;mask-image:radial-gradient(ellipse,#000,transparent 90%);pointer-events:none}
+.signal-field svg{position:relative;display:block;width:min(100%,525px);margin:auto;height:auto;filter:drop-shadow(0 16px 24px #0005)}
+.signal-reticle{position:absolute;display:flex;justify-content:space-between;align-content:space-between;flex-wrap:wrap;inset:16px;pointer-events:none}
+.signal-reticle span{display:block;width:calc(50% - 12px);height:10px;border-top:1px solid #84b9a963}
+.signal-reticle span:nth-child(n+3){border:0;border-bottom:1px solid #84b9a963}
+.signal-axis{position:absolute;bottom:20px;right:20px;font:600 9px var(--p-mono);color:#a7c5bb}
+.signal-caption{display:grid;grid-template-columns:46px minmax(0,1fr) auto;align-items:center;gap:12px;padding:11px 14px;border-top:1px solid #344644}
+.signal-caption img{width:46px;height:46px;object-fit:cover;object-position:center 33%;border-radius:4px;background:#23342f;border:1px solid #50675e}
+.signal-caption strong,.signal-caption small{display:block}
+.signal-caption strong{font-weight:650;font-size:14px}
+.signal-caption small{color:#afd0c2;font-size:11px}
+.signal-controls{display:flex;gap:5px}
+.signal-controls button{width:44px;height:44px;border:1px solid #58776c;border-radius:5px;color:#e8f5eb;background:#1b302d;font:600 17px/1 var(--p-mono)}
+.signal-controls button:hover,.signal-controls button:focus-visible{background:#d8f8b1;color:#10201b}
+.signal-reading{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media(max-width:380px){.signal-caption{grid-template-columns:33px minmax(0,1fr) auto;gap:7px;padding:8px}.signal-caption img{width:33px;height:40px}.signal-controls{gap:2px}.signal-caption small{font-size:10px}}

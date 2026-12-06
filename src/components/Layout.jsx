@@ -1,87 +1,64 @@
-import React from "react";
-import { Link, useLocation, useNavigate } from "react-router-dom";
-import { motion } from "framer-motion";
-import Footer from "./Footer";
-import FloatingWhatsAppButton from "./FloatingWhatsAppButton";
-import Chatbot from "./Chatbot";
+import React, { useEffect, useRef, useState } from 'react'
+import { Link, useLocation } from 'react-router-dom'
+import { ArrowUpRight, Menu, X } from 'lucide-react'
+import Footer from './Footer'
 
-const Layout = ({ children }) => {
-  const location = useLocation();
-  const navigate = useNavigate();
+const sections = [
+  ['#services', 'Services'], ['#projects', 'Work'], ['#about', 'About'], ['#contact', 'Contact'],
+]
+function getSectionElement(documentObject, hash) {
+  if (typeof hash !== 'string' || hash.length < 2 || hash[0] !== '#') return null
+  try { return documentObject.getElementById(decodeURIComponent(hash.slice(1))) }
+  catch { return null }
+}
 
-  const handleLogoClick = (e) => {
-    e.preventDefault();
-
-    if (location.pathname !== "/") {
-      navigate("/");
+export default function Layout({ children }) {
+  const location = useLocation()
+  const [opened, setOpened] = useState(false)
+  const toggle = useRef(null)
+  const main = useRef(null)
+  const transferFocus = useRef(false)
+  useEffect(() => {
+    const shouldFocus = transferFocus.current
+    transferFocus.current = false
+    if (!location.hash) {
+      if (shouldFocus) main.current?.focus({ preventScroll: true })
+      window.scrollTo(0, 0)
+      return
     }
+    const target = getSectionElement(document, location.hash)
+    if (shouldFocus) target?.focus({ preventScroll: true })
+    target?.scrollIntoView({ block: 'start' })
+  }, [location.key, location.pathname, location.hash])
 
-    // Always scroll to top
-    window.scrollTo({
-      top: 0,
-      behavior: "smooth",
-    });
-  };
-
-  return (
-    <div className="min-h-screen bg-background text-foreground flex flex-col">
-      <nav className="fixed w-full z-50 nav-blur">
-        <div className="container mx-auto px-4 py-4 flex justify-between items-center">
-          {/* LOGO */}
-          <a
-            href="/"
-            onClick={handleLogoClick}
-            className="logo cursor-pointer"
-          >
-            ET
-          </a>
-
-          <div className="flex gap-8">
-            {location.pathname === "/" ? (
-              <>
-                <a href="#about" className="nav-link hover:text-primary transition-colors">
-                  About
-                </a>
-                <a href="#projects" className="nav-link hover:text-primary transition-colors">
-                  Projects
-                </a>
-                <a href="#skills" className="nav-link hover:text-primary transition-colors">
-                  Skills
-                </a>
-                <a href="#contact" className="nav-link hover:text-primary transition-colors">
-                  Contact
-                </a>
-              </>
-            ) : (
-              <Link to="/" className="nav-link hover:text-primary transition-colors">
-                Home
-              </Link>
-            )}
-            <Link to="/blog" className="nav-link hover:text-primary transition-colors">
-              Blog
-            </Link>
-            <Link to="/resume" className="nav-link hover:text-primary transition-colors">
-              Resume
-            </Link>
-          </div>
-        </div>
-      </nav>
-
-      <motion.main
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        exit={{ opacity: 0, y: 20 }}
-        transition={{ duration: 0.6 }}
-        className="flex-grow"
-      >
-        {children}
-      </motion.main>
-
-      <Footer />
-      <FloatingWhatsAppButton />
-      <Chatbot />
-    </div>
-  );
-};
-
-export default Layout;
+  const chooseLink = event => {
+    if (event?.metaKey || event?.ctrlKey || event?.shiftKey || event?.altKey) return
+    transferFocus.current = true
+    setOpened(false)
+  }
+  return <div className="p-layout">
+    <a className="p-skip" href="#main-content">Skip to content</a>
+    <header className="p-header" onBlur={event => {
+      if (opened && !event.currentTarget.contains(event.relatedTarget)) setOpened(false)
+    }} onKeyDown={event => {
+      if (event.key === 'Escape' && opened) {
+        event.preventDefault()
+        setOpened(false)
+        toggle.current?.focus()
+      }
+    }}>
+      <div className="p-header-inner p-shell">
+        <Link className="p-brand" to="/" onClick={chooseLink} aria-label="Ermias Tadesse, home"><span aria-hidden="true">ET<span>.</span></span><b aria-hidden="true">ERMIAS<br/>TADESSE</b></Link>
+        <button className="p-menu" type="button" ref={toggle} onClick={() => setOpened(value => !value)} aria-expanded={opened} aria-controls="portfolio-nav" aria-label={opened ? 'Close menu' : 'Open menu'}>{opened ? <X aria-hidden="true"/> : <Menu aria-hidden="true"/>}</button>
+        <nav aria-label="Main navigation" className={`p-nav ${opened ? 'p-nav--open' : ''}`} id="portfolio-nav">
+          {sections.map(([hash, title]) => <Link key={hash} to={{ pathname: '/', hash }} onClick={chooseLink}>{title}</Link>)}
+          <Link to="/blog" onClick={chooseLink} aria-current={location.pathname === '/blog' ? 'page' : undefined}>Blog</Link>
+          <Link to="/resume" onClick={chooseLink} aria-current={location.pathname === '/resume' ? 'page' : undefined}>CV <ArrowUpRight size={14} aria-hidden="true"/></Link>
+        </nav>
+        <Link className="p-header-contact" to="/#contact" onClick={chooseLink}>Let’s talk <ArrowUpRight size={15} aria-hidden="true"/></Link>
+      </div>
+    </header>
+    <main id="main-content" tabIndex={-1} ref={main}>{children}</main>
+    <Footer/>
+  </div>
+}

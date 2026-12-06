@@ -1,9 +1,8 @@
 import React, { useState } from "react";
 import { Mail, Download, Copy, Check } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import resumePdf from "@/assets/Ermias_Tadesse_CV.pdf";
 
-const EMAIL_ADDRESS = "ermyg@hotmail.co.uk";
+import { EMAIL_ADDRESS } from "@/lib/contact";
 
 /**
  * Dispatches a privacy-safe contact intent event.
@@ -40,7 +39,7 @@ const ContactSection = () => {
 
   const handleCvDownload = () => {
     trackContactEvent("contact_cv_downloaded");
-    window.open(resumePdf, "_blank", "noopener,noreferrer");
+    window.open("/resume", "_blank", "noopener,noreferrer");
   };
 
   return (
@@ -101,7 +100,7 @@ const ContactSection = () => {
             onClick={handleCvDownload}
           >
             <Download className="h-5 w-5 mr-2" />
-            Download CV (PDF)
+            View online CV (PDF)
           </Button>
         </div>
       </div>

@@ -1,38 +1,33 @@
 import React from "react";
-import { motion } from "framer-motion";
-import { Button } from "@/components/ui/button";
 import {
-  Download,
   Briefcase,
   GraduationCap,
-  Award,
   Wrench as Tool,
 } from "lucide-react";
-import resumePdf from "@/assets/Ermias_Tadesse_CV.pdf";
 
 const ResumePage = () => {
   const experience = [
     {
-      title: "Freelance Web Developer",
-      company: "Self-Employed",
-      period: "2020 - Present",
+      title: "Independent Web Development Projects",
+      company: "Unpaid work for friends and their businesses",
+      period: "2019 - Present",
       description:
-        "Created and maintained custom websites for various clients including Channon Tea, FYI Media, Sinematic, Shephard Care, Sam’s Barber, and more.",
+        "Designed, built, deployed and maintained websites on an unpaid basis to develop practical software engineering skills.",
     },
     {
       title: "Machine Learning & Web Projects",
-      company: "Personal & Client Projects",
-      period: "2020 - Present",
+      company: "Personal and coursework projects",
+      period: "2019 - Present",
       description:
-        "Built personal and client apps using TensorFlow, React, and backend tools. Includes AI demos and data dashboards.",
+        "Built personal web projects and explored machine learning through coursework and prototypes.",
     },
   ];
 
   const education = [
     {
-      degree: "Bachelor of Science in Applied Computing",
-      institution: "University of Northumbria",
-      period: "Graduated December 2019",
+      degree: "BSc (Hons) Applied Computing",
+      institution: "Northumbria University",
+      period: "Undergraduate degree",
       focus:
         "Specialized in web development, software engineering, and data analysis. Acquired foundational knowledge for machine learning applications.",
       achievements: [
@@ -43,49 +38,41 @@ const ResumePage = () => {
     },
   ];
 
+  education.push({
+    degree: "Postgraduate coursework in AI and machine learning",
+    institution: "Northumbria University",
+    period: "Coursework, not a completed qualification",
+    focus: "Coursework in model training and evaluation.",
+    achievements: [],
+  });
+
   const selfTaughtSkills = [
     {
       area: "Machine Learning & AI (Self-Taught)",
-      period: "2020 - Present",
+      period: "2019 - Present",
       skills: [
         "TensorFlow & Keras for Neural Networks",
         "NumPy for Data Manipulation",
-        "Deep Learning Model Development & Deployment",
+        "Deep learning model development and evaluation",
         "Natural Language Processing Basics",
       ],
     },
   ];
 
-  const certifications = [
-    "TensorFlow Developer Certificate (In Progress)",
-    "Advanced React Development",
-    "Full-Stack Web Development Bootcamp",
-  ];
-
   return (
     <div className="pt-32 pb-20">
       <div className="container mx-auto px-4">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
+        <div
+
+
+
           className="max-w-4xl mx-auto"
         >
           {/* HEADER */}
-          <div className="flex justify-between items-center mb-8">
+          <div className="flex flex-wrap justify-between items-center gap-4 mb-8">
             <h1 className="text-4xl font-bold">Professional Resume</h1>
 
-            {/* CANONICAL CV DOWNLOAD */}
-            <Button asChild className="bg-primary hover:bg-primary/90">
-              <a
-                href={resumePdf}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <Download className="mr-2 h-4 w-4" />
-                Download PDF
-              </a>
-            </Button>
+            <p className="text-muted-foreground">Online CV</p>
           </div>
 
           <div className="space-y-12">
@@ -97,11 +84,11 @@ const ResumePage = () => {
               </h2>
               <div className="space-y-6">
                 {experience.map((job, index) => (
-                  <motion.div
+                  <div
                     key={index}
-                    initial={{ opacity: 0, x: -20 }}
-                    animate={{ opacity: 1, x: 0 }}
-                    transition={{ duration: 0.6, delay: index * 0.2 }}
+
+
+
                     className="resume-card p-6 rounded-lg"
                   >
                     <h3 className="text-xl font-semibold text-primary">
@@ -112,7 +99,7 @@ const ResumePage = () => {
                       {job.period}
                     </p>
                     <p>{job.description}</p>
-                  </motion.div>
+                  </div>
                 ))}
               </div>
             </section>
@@ -125,11 +112,11 @@ const ResumePage = () => {
               </h2>
               <div className="space-y-6">
                 {education.map((edu, index) => (
-                  <motion.div
+                  <div
                     key={index}
-                    initial={{ opacity: 0, x: -20 }}
-                    animate={{ opacity: 1, x: 0 }}
-                    transition={{ duration: 0.6, delay: index * 0.2 }}
+
+
+
                     className="resume-card p-6 rounded-lg"
                   >
                     <h3 className="text-xl font-semibold text-primary">
@@ -147,7 +134,7 @@ const ResumePage = () => {
                         <li key={i}>{achievement}</li>
                       ))}
                     </ul>
-                  </motion.div>
+                  </div>
                 ))}
               </div>
             </section>
@@ -160,11 +147,11 @@ const ResumePage = () => {
               </h2>
               <div className="space-y-6">
                 {selfTaughtSkills.map((item, index) => (
-                  <motion.div
+                  <div
                     key={index}
-                    initial={{ opacity: 0, x: -20 }}
-                    animate={{ opacity: 1, x: 0 }}
-                    transition={{ duration: 0.6, delay: index * 0.2 }}
+
+
+
                     className="resume-card p-6 rounded-lg"
                   >
                     <h3 className="text-xl font-semibold text-primary">
@@ -184,34 +171,13 @@ const ResumePage = () => {
                         </li>
                       ))}
                     </ul>
-                  </motion.div>
+                  </div>
                 ))}
               </div>
             </section>
 
-            {/* CERTIFICATIONS */}
-            <section>
-              <h2 className="text-2xl font-semibold mb-6 flex items-center gap-2">
-                <Award className="h-6 w-6 text-primary" />
-                Certifications & Training
-              </h2>
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                {certifications.map((cert, index) => (
-                  <motion.div
-                    key={index}
-                    initial={{ opacity: 0, y: 20 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.6, delay: index * 0.2 }}
-                    className="resume-card p-4 rounded-lg flex items-center gap-2"
-                  >
-                    <Tool className="h-5 w-5 text-primary" />
-                    <span>{cert}</span>
-                  </motion.div>
-                ))}
-              </div>
-            </section>
           </div>
-        </motion.div>
+        </div>
       </div>
     </div>
   );
