@@ -64,7 +64,7 @@ export default function SignalCore({ portrait }: { portrait: string }) {
     </div>
     <figcaption id="signal-caption" className="signal-caption">
       <img src={portrait} alt="" width="58" height="58" fetchPriority="high"/>
-      <div><strong>Signal Core</strong><small>An interactive 3D study</small></div>
+      <div><strong>Signal Core</strong><small>Use the arrow buttons to rotate.</small></div>
       <div role="group" aria-label="Rotate Signal Core" className="signal-controls">
         <button type="button" onClick={()=>setAngle(value=>value-30)} aria-label="Rotate left">←</button>
         <button type="button" onClick={()=>setAngle(value=>value+30)} aria-label="Rotate right">→</button>
