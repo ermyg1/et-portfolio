@@ -1,6 +1,14 @@
 <IfModule mod_rewrite.c>
   RewriteEngine On
   RewriteBase /
+  # Portfolio-domain cutover. Leave certificate validation paths reachable.
+  RewriteCond %{REQUEST_URI} !^/\.well-known/
+  RewriteCond %{HTTP_HOST} ^(?:www\.)?ermiastadesse\.co\.uk(?::[0-9]+)?$ [NC,OR]
+  RewriteCond %{HTTP_HOST} ^www\.ermiastadesse\.dev(?::[0-9]+)?$ [NC]
+  RewriteRule ^ https://ermiastadesse.dev%{REQUEST_URI} [R=301,L,NE]
+  # End portfolio-domain cutover.
+  RewriteRule ^resume/?$ portfolio-resume-entry.html [L]
+  RewriteRule ^blog/?$ portfolio-blog-entry.html [L]
   RewriteCond %{REQUEST_FILENAME} !-f
   RewriteCond %{REQUEST_FILENAME} !-d
   RewriteRule ^ index.html [L]
@@ -10,7 +18,7 @@
   Header set X-Powered-By "Hostinger Horizons"
 
   # Cache everything on CDN by default
-  Header set Cache-Control "public, s-maxage=604800, max-age=0"
+  Header set Cache-Control "no-cache"
   
   # Cache in browser all assets
   <If "%{REQUEST_URI} =~ m#^/assets/.*$#">

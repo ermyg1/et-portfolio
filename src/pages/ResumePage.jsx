@@ -90,7 +90,7 @@ const ResumePage = () => {
               <h2 id="cv-summary" className="text-2xl font-semibold mb-3">Professional Summary</h2>
               <p>London-based independent software developer. I design, build, deploy and maintain websites and prototype AI workflows with human review and clear decision records. My background includes a BSc (Hons) in Applied Computing and postgraduate coursework in AI and machine learning.</p>
               <nav aria-label="Professional links" className="mt-4 flex flex-wrap gap-4">
-                <a className="underline" href="https://ermiastadesse.co.uk/">Portfolio</a>
+                <a className="underline" href="https://ermiastadesse.dev/">Portfolio</a>
                 <a className="underline" href="https://www.linkedin.com/in/ermiastadesse/">LinkedIn</a>
                 <a className="underline" href="https://github.com/ermyg1">GitHub</a>
               </nav>

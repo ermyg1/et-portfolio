@@ -2,6 +2,8 @@
 
 A responsive portfolio for selected software projects, website services and applied AI prototypes. Maintained by **Ermias Tadesse**.
 
+**Live:** [ermiastadesse.dev](https://ermiastadesse.dev/). The former .co.uk site redirects to the equivalent URL; the enquiry mailbox remains `hello@ermiastadesse.co.uk`.
+
 ## Stack and structure
 
 - React and React Router for the application and routes.
@@ -27,6 +29,6 @@ Exercise navigation, the rotation controls, mail link and clipboard fallback on 
 
 ## Release and maintenance
 
-Deploy only the reviewed `dist/` to the existing Apache/Hostinger site. Back up and rehearse recovery of the current files first. Preserve `.htaccess` so routes resolve on direct entry. Verify the live build and enquiry link after publication; restore the saved previous build if the release fails.
+Deploy only the reviewed `dist/` to the existing Apache/Hostinger site. Back up and rehearse recovery of the current files first. Deploy the reviewed `.htaccess` and route entry files together so direct requests retain route-specific metadata and the old website URLs preserve their paths and queries. Do not change the .co.uk email DNS records. Verify the live build and enquiry link after publication; restore the saved previous build if the release fails.
 
 Project assets remain subject to the owner's rights and any stated third-party licences. Dependency licences are supplied with their respective packages.
