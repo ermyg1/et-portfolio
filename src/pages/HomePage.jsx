@@ -7,9 +7,9 @@ import './portfolio-preview.css'
 import SignalCore from '@/components/home/SignalCore'
 
 const paths = [
-  { label: '01 / WEBSITE BUILDS', icon: Globe2, title: 'Make your website easier to use.', description: 'New websites and thoughtful redesigns for small businesses. Make it clear what you do, why it matters and how customers can reach you.', detail: 'Business sites · online shops · responsive design' },
-  { label: '02 / IMPROVEMENTS', icon: Layers3, title: 'Improve what’s already there.', description: 'Fix a clumsy mobile layout, update an existing WordPress site, or make contact and enquiry paths more straightforward.', detail: 'WordPress · front-end development · maintenance' },
-  { label: '03 / APPLIED AI', icon: ShieldCheck, title: 'Explore AI with people in control.', description: 'Prototype a specific workflow, make approval points clear, and test it with fictional data before connecting real systems.', detail: 'Prototyping · human review · decision records' },
+  { label: '01 / WEBSITE BUILDS', icon: Globe2, title: 'Website development', description: 'If you need a first website or have outgrown your current one, I can build a responsive business site or online shop that makes it easier for customers to find what they need and take the next step.', detail: 'Business sites · online shops · responsive design' },
+  { label: '02 / IMPROVEMENTS', icon: Layers3, title: 'Website maintenance and technical support', description: 'If your site is hard to use on a phone or enquiries aren’t getting through, I can diagnose the issue, make agreed fixes and check the affected pages. I can also help keep an existing WordPress site up to date.', detail: 'WordPress · front-end development · maintenance' },
+  { label: '03 / APPLIED AI', icon: ShieldCheck, title: 'Business automation and applied AI', description: 'If a repetitive workflow takes too much time, I can map it and prototype a simpler one with sample data. You can see what’s automated, what needs human review and what should stay manual before connecting real systems.', detail: 'Prototyping · human review · decision records' },
 ]
 
 function WorkVisual({ variant }) {
@@ -47,7 +47,7 @@ function Contact() {
     <div className="p-contact-content">
       <p className="p-eyebrow"><span/> OPEN A CONVERSATION</p>
       <h2 id="portfolio-contact">What are you<br/>looking to build?</h2>
-      <p>Tell me what you’re working on and what you want to change. A few lines are enough to get started.</p>
+      <p>Send your current website URL, if you have one, what isn’t working or what you need, and what a good outcome would look like. A few lines are enough to get started.</p>
       <div className="p-actions p-contact-actions">
         <a className="p-button p-button--primary" href={`mailto:${EMAIL_ADDRESS}`}><Mail size={17} aria-hidden="true"/> Email me</a>
         <button className="p-button p-button--secondary" onClick={copyEmail} type="button"><Copy size={17} aria-hidden="true"/> Copy email address</button>
@@ -94,6 +94,16 @@ export default function HomePage() {
         </div>
         <WorkVisual variant="agent"/>
       </article>
+      <details className="p-case-study">
+        <summary>Read the E.T. Agent case study</summary>
+        <dl>
+          <div><dt>Objective</dt><dd>Show how someone can safely review an AI proposal without letting the system carry it out on its own.</dd></div>
+          <div><dt>Requirements</dt><dd>The reviewer had to see the proposed action and the policy check. If the proposal changed, the old approval had to remain on record without applying to the new version.</dd></div>
+          <div><dt>My contribution</dt><dd>I designed the review journey and built the public demonstration in React and TypeScript. It uses step-by-step screens and fictional delivery and fraud scenarios.</dd></div>
+          <div><dt>What I checked</dt><dd>I checked that a revised proposal needed fresh approval and that the original decision remained visible. I also checked the public review screens at desktop and phone widths.</dd></div>
+          <div><dt>Limitations</dt><dd>This was an independent project, not a paid engagement. The demonstrations use fictional data; they don’t connect to customer systems or execute real actions.</dd></div>
+        </dl>
+      </details>
       <div className="p-projects">
         <article className="p-project p-linked-card"><WorkVisual variant="tea"/><div><p className="p-tag">BRAND WEBSITE · REACT &amp; TYPESCRIPT</p><h3>Channón Tea</h3><p>I designed and built a responsive tea-brand site with product pages and a clear introduction to the collection.</p><a className="p-text-link p-card-link" href="https://channontea.co.uk">View Channón Tea <ArrowUpRight size={17} aria-hidden="true"/></a></div></article>
         <article className="p-project p-linked-card"><WorkVisual variant="media"/><div><p className="p-tag">BUSINESS WEBSITE · WORDPRESS &amp; PHP</p><h3>FYI Media Namibia</h3><p>I developed a custom WordPress theme, integrated a promotional video and built a campaign enquiry form.</p><a className="p-text-link p-card-link" href="https://fyi-media.com/">View FYI Media Namibia <ArrowUpRight size={17} aria-hidden="true"/></a></div></article>

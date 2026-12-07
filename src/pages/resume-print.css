@@ -1,0 +1,52 @@
+/* Print the approved online CV itself, without navigation or legacy PDF assets. */
+@media print {
+  @page { margin: 12mm; }
+
+  .p-layout:has(.resume-page),
+  body:has(.resume-page) {
+    min-height: 0 !important;
+    color: #111 !important;
+    background: #fff !important;
+  }
+
+  .p-layout:has(.resume-page) > :is(.p-header,.p-footer,.p-skip),
+  .resume-page .resume-print-button,
+  .resume-page h2 svg {
+    display: none !important;
+  }
+
+  .resume-page,
+  .resume-page > .container {
+    padding: 0 !important;
+    margin: 0 !important;
+    width: 100% !important;
+    max-width: none !important;
+  }
+
+  .resume-page, .resume-page * {
+    color: #111 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    text-shadow: none !important;
+  }
+
+  .resume-page { font-size: 10pt; line-height: 1.36; }
+  .resume-page h1 { font-size: 22pt; }
+  .resume-page h2 { font-size: 14pt; break-after: avoid; margin-bottom: 2mm !important; }
+  .resume-page h3 { font-size: 11pt; break-after: avoid; }
+  .resume-page nav { gap: 2mm 4mm; font-size: 9pt; }
+  .resume-page nav a { text-decoration: underline; overflow-wrap: anywhere; }
+  .resume-page nav a::after { content: " (" attr(href) ")"; }
+  .resume-page .mb-8 { margin-bottom: 4mm !important; }
+  .resume-page .mb-6, .resume-page .mb-4 { margin-bottom: 2mm !important; }
+  .resume-page .space-y-12 > :not([hidden]) ~ :not([hidden]) { margin-top: 4mm !important; }
+  .resume-page .space-y-6 > :not([hidden]) ~ :not([hidden]) { margin-top: 1.5mm !important; }
+
+  .resume-page .resume-card {
+    break-inside: avoid;
+    padding: 1.5mm 0 !important;
+    border: 0 !important;
+    border-top: 1px solid #aaa !important;
+    border-radius: 0 !important;
+  }
+}

@@ -51,7 +51,7 @@ export default function SignalCore({ portrait }: { portrait: string }) {
   const [pageVisible, setPageVisible] = useState(() => !document.hidden)
   const [step, setStep] = useState(0)
   const [soundOn, setSoundOn] = useState(false)
-  const [soundUnavailable, setSoundUnavailable] = useState(false)
+  const [soundIssue, setSoundIssue] = useState<'retry' | 'unsupported' | null>(null)
   const sound = useRef<ReturnType<typeof createDemoSound> | null>(null)
   const soundEnabled = useRef(false)
   const demoPanel = useRef<HTMLDivElement>(null)
@@ -128,9 +128,16 @@ export default function SignalCore({ portrait }: { portrait: string }) {
     }
   }, [])
 
+  function handleSoundIssue(issue: 'retry' | 'unsupported') {
+    if (!soundEnabled.current) return
+    soundEnabled.current = false
+    setSoundOn(false)
+    setSoundIssue(issue)
+  }
+
   function playDemoCue(cue: number) {
     if (!soundEnabled.current) return
-    const player = sound.current ??= createDemoSound()
+    const player = sound.current ??= createDemoSound(() => handleSoundIssue('retry'))
     const canPlay = () => {
       const rect = demoPanel.current?.getBoundingClientRect()
       return soundEnabled.current && !document.hidden && Boolean(rect &&
@@ -138,10 +145,8 @@ export default function SignalCore({ portrait }: { portrait: string }) {
         rect.right > 0 && rect.left < window.innerWidth)
     }
     void player.play(cue, canPlay).then(result => {
-      if (result !== false || sound.current !== player || !soundEnabled.current) return
-      soundEnabled.current = false
-      setSoundOn(false)
-      setSoundUnavailable(true)
+      if (sound.current !== player) return
+      if (result === 'retry' || result === 'unsupported') handleSoundIssue(result)
     })
   }
 
@@ -149,8 +154,10 @@ export default function SignalCore({ portrait }: { portrait: string }) {
     const enabled = !soundEnabled.current
     soundEnabled.current = enabled
     setSoundOn(enabled)
-    if (enabled) playDemoCue(0)
-    else sound.current?.stop()
+    if (enabled) {
+      setSoundIssue(null)
+      playDemoCue(0)
+    } else sound.current?.stop()
   }
 
   function moveDemo(next: number) {
@@ -240,14 +247,18 @@ export default function SignalCore({ portrait }: { portrait: string }) {
             type="button"
             className="signal-demo-reset signal-demo-sound"
             aria-pressed={soundOn}
-            aria-describedby={soundUnavailable ? `${id}-sound-unavailable` : undefined}
-            disabled={soundUnavailable}
+            aria-describedby={soundIssue ? `${id}-sound-unavailable` : undefined}
+            disabled={soundIssue === 'unsupported'}
             onClick={toggleSound}
           >
-            Demo sound <span aria-hidden="true">{soundOn ? 'On' : 'Off'}</span>
+            {soundIssue === 'retry' ? 'Retry sound' : 'Demo sound'} <span aria-hidden="true">{soundOn ? 'On' : 'Off'}</span>
           </button>
         </div>
-        {soundUnavailable && <p id={`${id}-sound-unavailable`} role="status">Sound unavailable. You can still use the demo.</p>}
+        {soundIssue && <p id={`${id}-sound-unavailable`} role="status">{
+          soundIssue === 'retry'
+            ? 'Sound could not start. Try again or continue without sound.'
+            : 'This browser does not support demo sound. You can still use the demo.'
+        }</p>}
       </div>
     </figcaption>
   </figure>

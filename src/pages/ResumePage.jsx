@@ -4,6 +4,7 @@ import {
   GraduationCap,
   Wrench as Tool,
 } from "lucide-react";
+import "./resume-print.css";
 
 const ResumePage = () => {
   const projects = [
@@ -70,7 +71,7 @@ const ResumePage = () => {
   ];
 
   return (
-    <div className="pt-32 pb-20">
+    <div className="resume-page pt-32 pb-20">
       <div className="container mx-auto px-4">
         <div
 
@@ -82,7 +83,10 @@ const ResumePage = () => {
           <div className="flex flex-wrap justify-between items-center gap-4 mb-8">
             <h1 className="text-4xl font-bold">Ermias Tadesse</h1>
 
-            <p className="text-muted-foreground">Online CV</p>
+            <div className="flex flex-wrap items-center gap-4">
+              <p className="text-muted-foreground">Online CV</p>
+              <button type="button" className="resume-print-button p-button p-button--secondary" onClick={() => window.print()}>Print CV</button>
+            </div>
           </div>
 
           <div className="space-y-12">

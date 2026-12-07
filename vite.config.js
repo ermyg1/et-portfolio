@@ -165,7 +165,8 @@ if (window.navigation && window.self !== window.top) {
 `;
 
 const addTransformIndexHtml = {
-	name: 'add-transform-index-html',
+	name: 'horizons-editor-diagnostics',
+	apply: 'serve',
 	transformIndexHtml(html) {
 		const tags = [
 			{
@@ -200,19 +201,6 @@ const addTransformIndexHtml = {
 			},
 		];
 
-		if (!isDev && process.env.TEMPLATE_BANNER_SCRIPT_URL && process.env.TEMPLATE_REDIRECT_URL) {
-			tags.push(
-				{
-					tag: 'script',
-					attrs: {
-						src: process.env.TEMPLATE_BANNER_SCRIPT_URL,
-						'template-redirect-url': process.env.TEMPLATE_REDIRECT_URL,
-					},
-					injectTo: 'head',
-				}
-			);
-		}
-
 		return {
 			html,
 			tags,
@@ -238,7 +226,8 @@ export default defineConfig({
 	plugins: [
 		...(isDev ? [inlineEditPlugin(), editModeDevPlugin(), iframeRouteRestorationPlugin(), selectionModePlugin()] : []),
 		react(),
-		addTransformIndexHtml
+		// These wrappers are for the Horizons editor, not the public portfolio.
+		addTransformIndexHtml,
 	],
 	server: {
 		host: '127.0.0.1',

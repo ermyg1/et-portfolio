@@ -159,3 +159,13 @@
   .p-linked-card:hover:not(:active){transform:translateY(-3px)}
   .p-linked-card:hover .p-card-link svg{transform:translate(2px,-2px)}
 }
+
+
+/* Keep the case study separate from the featured card's full-card link. */
+.p-case-study{margin:0 0 14px;padding:0 20px;border:1px solid var(--p-border);border-radius:13px;background:var(--p-panel)}
+.p-case-study summary{padding:13px 0;min-height:44px;color:var(--p-lime);cursor:pointer;font-size:14px;font-weight:650;line-height:1.35}
+.p-case-study dl{margin:0;padding:4px 0 18px}
+.p-case-study dl>div{display:grid;grid-template-columns:minmax(108px,1fr) minmax(0,5fr);gap:8px 20px;border-top:1px solid var(--p-border);padding:10px 0}
+.p-case-study dt{color:var(--p-text);font-weight:650;font-size:14px}
+.p-case-study dd{margin:0;color:var(--p-muted);max-width:66ch;font-size:14px;line-height:1.5}
+@media(max-width:480px){.p-case-study dl>div{grid-template-columns:minmax(0,1fr);gap:4px}}

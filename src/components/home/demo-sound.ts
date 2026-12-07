@@ -7,7 +7,10 @@ const motifs: readonly (readonly Note[])[] = [
   [[57, 0, .42], [64, .13, .44]],                          // human review
   [[62, 0, .50], [66, .12, .54], [69, .24, .57], [74, .39, .52]], // resolution
 ]
-type Voice = { bus: GainNode, stopAt: number }
+type Voice = { bus: GainNode, stopAt: number, oscillators: OscillatorNode[] }
+
+type Playback = 'played' | 'cancelled' | 'retry' | 'unsupported'
+const resumeTimeoutMs = 1500
 
 const themeDuration = 5.8
 type Theme = { output: GainNode, duck: AudioParam, oscillators: OscillatorNode[] }
@@ -71,20 +74,27 @@ function createStartupTheme(engine: AudioContext, origin: number, onEnd: () => v
 }
 
 
-export function createDemoSound() {
+export function createDemoSound(onInterrupted: () => void = () => {}, timeoutMs = resumeTimeoutMs) {
   let context: AudioContext | undefined
   let active: Voice | undefined
   let sequence = 0
+  let cancelResume: (() => void) | undefined
+  let removeStateListener: (() => void) | undefined
 
   let theme: Theme | undefined
 
   function clearCue() {
-    active?.bus.disconnect()
+    const voice = active
     active = undefined
+    voice?.bus.disconnect()
+    voice?.oscillators.forEach(oscillator => {
+      try { oscillator.stop() } catch { /* already ended */ }
+    })
   }
 
   function stop() {
     sequence++
+    cancelResume?.()
     clearCue()
     if (!theme) return
     // Disconnect now, including notes that haven't started yet.
@@ -96,23 +106,61 @@ export function createDemoSound() {
     })
   }
 
-  async function play(cue: number, canPlay: () => boolean) {
+  function retireContext() {
+    removeStateListener?.()
+    removeStateListener = undefined
+    const engine = context
+    context = undefined
+    if (engine && engine.state !== 'closed') void engine.close().catch(() => {})
+  }
+
+  function waitForResume(engine: AudioContext): Promise<Playback> {
+    if (engine.state === 'running') return Promise.resolve('played')
+    // Invoke resume synchronously, inside the visitor's click/keyboard handler.
+    const resuming = engine.resume()
+    return new Promise(resolve => {
+      const finish = (result: Playback) => {
+        if (cancelResume === cancel) cancelResume = undefined
+        clearTimeout(timer)
+        resolve(result)
+      }
+      const cancel = () => finish('cancelled')
+      const timer = setTimeout(() => finish('retry'), timeoutMs)
+      cancelResume = cancel
+      void resuming.then(() => finish(engine.state === 'running' ? 'played' : 'retry'), () => finish('retry'))
+    })
+  }
+
+  async function play(cue: number, canPlay: () => boolean): Promise<Playback> {
     if (cue === 1) stop()
-    else { sequence++; clearCue() }
+    else { sequence++; cancelResume?.(); clearCue() }
     const ticket = sequence
-    if (!canPlay()) return
+    if (!canPlay()) return 'cancelled'
     try {
       if (!context || context.state === 'closed') {
+        retireContext()
         const Audio = window.AudioContext || (window as Window & { webkitAudioContext?: typeof AudioContext }).webkitAudioContext
-        if (!Audio) return false
-        context = new Audio()
+        if (!Audio) return 'unsupported'
+        const engine = new Audio()
+        context = engine
+        const onStateChange = () => {
+          if (context !== engine || engine.state === 'running' || (!active && !theme)) return
+          // Discard scheduled notes on OS interruption. Never replay them on return.
+          stop()
+          retireContext()
+          onInterrupted()
+        }
+        engine.addEventListener('statechange', onStateChange)
+        removeStateListener = () => engine.removeEventListener('statechange', onStateChange)
       }
       const engine = context
-      // The constructor and resume call are deliberately made before the first
-      // await: Safari must receive them inside the caller's click/keyboard gesture.
-      if (engine.state !== 'running') await engine.resume()
-      if (ticket !== sequence || !canPlay()) return
-      if (engine.state !== 'running') return false
+      const result = await waitForResume(engine)
+      if (ticket !== sequence || result === 'cancelled' || !canPlay()) return 'cancelled'
+      if (result !== 'played' || engine.state !== 'running') {
+        stop()
+        retireContext()
+        return 'retry'
+      }
 
       const bus = engine.createGain()
       bus.gain.value = .65
@@ -130,7 +178,7 @@ export function createDemoSound() {
       }
       const notes = motifs[cue]
       const stopAt = start + Math.max(...notes.map(([, offset, duration]) => offset + duration)) + .025
-      active = { bus, stopAt }
+      active = { bus, stopAt, oscillators: [] }
 
       notes.forEach(([pitch, offset, duration]) => {
         const onset = start + offset
@@ -152,22 +200,23 @@ export function createDemoSound() {
             envelope.disconnect()
             if (active?.bus === bus && engine.currentTime >= active.stopAt - .02) clearCue()
           }
+          active?.oscillators.push(oscillator)
           oscillator.start(onset)
           oscillator.stop(release + .02)
         })
       })
-      return true
+      return 'played'
     } catch {
-      if (ticket !== sequence) return
+      if (ticket !== sequence) return 'cancelled'
       stop()
-      return false
+      retireContext()
+      return 'retry'
     }
   }
 
   function dispose() {
     stop()
-    if (context && context.state !== 'closed') void context.close().catch(() => {})
-    context = undefined
+    retireContext()
   }
 
   return { play, stop, dispose }
