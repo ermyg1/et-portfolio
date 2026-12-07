@@ -6,20 +6,30 @@ import {
 } from "lucide-react";
 
 const ResumePage = () => {
-  const experience = [
+  const projects = [
     {
-      title: "Independent Web Development Projects",
-      company: "Unpaid work for friends and their businesses",
-      period: "2019 - Present",
+      title: "E.T. Agent",
+      technologies: "React · TypeScript · Vite",
       description:
-        "Designed, built, deployed and maintained websites on an unpaid basis to develop practical software engineering skills.",
+        "Built public interactive demos that show how a revised AI plan triggers fresh human approval and how the original decision remains visible. The demos use fictional data and do not execute live actions.",
     },
     {
-      title: "Machine Learning & Web Projects",
-      company: "Personal and coursework projects",
-      period: "2019 - Present",
+      title: "FYI Media Namibia",
+      technologies: "WordPress · PHP",
       description:
-        "Built personal web projects and explored machine learning through coursework and prototypes.",
+        "Developed a custom WordPress theme, integrated a promotional video and built a campaign enquiry form.",
+    },
+    {
+      title: "Channón Tea",
+      technologies: "React · TypeScript · Vite",
+      description:
+        "Designed a responsive tea-brand website and built product pages to introduce the collection.",
+    },
+    {
+      title: "Empire Mines",
+      technologies: "React · TypeScript · Vite",
+      description:
+        "Built a responsive business website to present the company and its services.",
     },
   ];
 
@@ -70,36 +80,35 @@ const ResumePage = () => {
         >
           {/* HEADER */}
           <div className="flex flex-wrap justify-between items-center gap-4 mb-8">
-            <h1 className="text-4xl font-bold">Professional Resume</h1>
+            <h1 className="text-4xl font-bold">Ermias Tadesse</h1>
 
             <p className="text-muted-foreground">Online CV</p>
           </div>
 
           <div className="space-y-12">
-            {/* EXPERIENCE */}
-            <section>
-              <h2 className="text-2xl font-semibold mb-6 flex items-center gap-2">
-                <Briefcase className="h-6 w-6 text-primary" />
-                Professional Experience
+            <section aria-labelledby="cv-summary">
+              <h2 id="cv-summary" className="text-2xl font-semibold mb-3">Professional Summary</h2>
+              <p>London-based independent software developer. I design, build, deploy and maintain websites and prototype AI workflows with human review and clear decision records. My background includes a BSc (Hons) in Applied Computing and postgraduate coursework in AI and machine learning.</p>
+              <nav aria-label="Professional links" className="mt-4 flex flex-wrap gap-4">
+                <a className="underline" href="https://ermiastadesse.co.uk/">Portfolio</a>
+                <a className="underline" href="https://www.linkedin.com/in/ermiastadesse/">LinkedIn</a>
+                <a className="underline" href="https://github.com/ermyg1">GitHub</a>
+              </nav>
+            </section>
+
+            <section aria-labelledby="cv-projects">
+              <h2 id="cv-projects" className="text-2xl font-semibold mb-2 flex items-center gap-2">
+                <Briefcase className="h-6 w-6 text-primary" aria-hidden="true" />
+                Independent Projects
               </h2>
+              <p className="mb-6 text-muted-foreground">Selected work from my web development and applied AI projects.</p>
               <div className="space-y-6">
-                {experience.map((job, index) => (
-                  <div
-                    key={index}
-
-
-
-                    className="resume-card p-6 rounded-lg"
-                  >
-                    <h3 className="text-xl font-semibold text-primary">
-                      {job.title}
-                    </h3>
-                    <p className="text-muted-foreground">{job.company}</p>
-                    <p className="text-sm text-muted-foreground mb-2">
-                      {job.period}
-                    </p>
-                    <p>{job.description}</p>
-                  </div>
+                {projects.map((project) => (
+                  <article key={project.title} className="resume-card p-6 rounded-lg">
+                    <h3 className="text-xl font-semibold text-primary">{project.title}</h3>
+                    <p className="text-sm text-muted-foreground mb-2">{project.technologies}</p>
+                    <p>{project.description}</p>
+                  </article>
                 ))}
               </div>
             </section>

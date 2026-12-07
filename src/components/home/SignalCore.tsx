@@ -1,10 +1,10 @@
-import { useId, useState } from 'react'
+import { useEffect, useId, useRef, useState } from 'react'
 import './signal-core.css'
 
 type Point = [number, number, number]
 const TAU = Math.PI * 2
 const initialAngle = -18
-const turnStep = 18
+const degreesPerSecond = 10
 
 const rings = [
   { rx: 148, ry: 109, tilt: .55, yaw: .32, colour: '#94eee0' },
@@ -34,9 +34,81 @@ function line(points: readonly (readonly number[])[]) {
   return points.map(([x,y],i) => `${i===0?'M':'L'}${x.toFixed(2)} ${y.toFixed(2)}`).join(' ')
 }
 
+const demoSteps = [
+  { label: 'Standby', description: 'See how a person stays in control of an AI proposal.', action: 'Run a demo' },
+  { label: 'AI proposal', description: 'The agent suggests moving a fictional delivery to Friday, 2–4 pm.', action: 'Check policy' },
+  { label: 'Policy check', description: 'The proposed slot is permitted, but the simulated policy requires human approval.', action: 'Review decision' },
+  { label: 'Awaiting your decision', description: 'Approve the Friday slot in this simulation. Nothing will be sent or changed.', action: '' },
+  { label: 'Demo approval recorded', description: 'You approved the fictional Friday slot. No delivery, message or external system was changed.', action: '' },
+] as const
+
 export default function SignalCore({ portrait }: { portrait: string }) {
   const [angle, setAngle] = useState(initialAngle)
+  const [rotating, setRotating] = useState(true)
+  const [reduced, setReduced] = useState(false)
+  const [visible, setVisible] = useState(false)
+  const [pageVisible, setPageVisible] = useState(() => !document.hidden)
+  const [step, setStep] = useState(0)
+  const field = useRef<HTMLDivElement>(null)
+  const demoHeading = useRef<HTMLParagraphElement>(null)
+  const focusOnUpdate = useRef(false)
   const id = useId()
+  const demo = demoSteps[step]
+
+  useEffect(() => {
+    const media = window.matchMedia('(prefers-reduced-motion: reduce)')
+    const syncMotion = () => {
+      setReduced(media.matches)
+      if (media.matches) setAngle(initialAngle)
+    }
+    const syncVisibility = () => setPageVisible(!document.hidden)
+    syncMotion()
+    syncVisibility()
+    media.addEventListener('change', syncMotion)
+    document.addEventListener('visibilitychange', syncVisibility)
+    return () => {
+      media.removeEventListener('change', syncMotion)
+      document.removeEventListener('visibilitychange', syncVisibility)
+    }
+  }, [])
+
+  useEffect(() => {
+    if (!field.current || typeof IntersectionObserver === 'undefined') return
+    const observer = new IntersectionObserver(([entry]) => {
+      setVisible(entry.isIntersecting)
+    })
+    observer.observe(field.current)
+    return () => observer.disconnect()
+  }, [])
+
+  useEffect(() => {
+    if (!rotating || reduced || !visible || !pageVisible) return
+    let frame = 0
+    let last: number | undefined
+    const advance = (now: number) => {
+      if (last === undefined) last = now
+      if (now - last >= 40) {
+        const delta = Math.min(80, now - last) * degreesPerSecond / 1000
+        last = now
+        if (!document.hidden) setAngle(previous => (previous + delta) % 360)
+      }
+      frame = requestAnimationFrame(advance)
+    }
+    frame = requestAnimationFrame(advance)
+    return () => cancelAnimationFrame(frame)
+  }, [pageVisible, reduced, rotating, visible])
+
+  function moveDemo(next: number) {
+    focusOnUpdate.current = true
+    setStep(next)
+  }
+
+  useEffect(() => {
+    if (!focusOnUpdate.current) return
+    focusOnUpdate.current = false
+    demoHeading.current?.focus({ preventScroll: true })
+  }, [step])
+
   const points = vertices.map(point => project(point,angle))
   const faces = Array.from({length:6},(_,i) => [[0,i+2,(i+1)%6+2],[1,i+2,(i+1)%6+2]]).flat()
     .sort((a,b)=>a.reduce((v,i)=>v+points[i][2],0)-b.reduce((v,i)=>v+points[i][2],0))
@@ -62,9 +134,9 @@ export default function SignalCore({ portrait }: { portrait: string }) {
       <circle cx={x} cy={y} r={front ? 8 : 5} stroke={colour} opacity=".75" fill="#10181d"/>
       <circle cx={x} cy={y} r={front ? 3.2 : 2} fill={colour}/>
     </g>)
-  return <figure className="signal" aria-labelledby="signal-caption">
-    <div className="signal-head"><span><i/> ET / FIG. 01</span><span>ORBITAL STUDY</span></div>
-    <div className="signal-field">
+  return <figure className="signal" aria-labelledby={`${id}-caption`}>
+    <div className="signal-head"><span><i/> ET / FIG. 01</span><span>INTERACTIVE PROTOTYPE</span></div>
+    <div className="signal-field" ref={field}>
       <div className="signal-reticle" aria-hidden="true"><span/><span/><span/><span/></div>
       <svg viewBox="0 0 416 352" aria-hidden="true" focusable="false">
         <defs>
@@ -76,21 +148,39 @@ export default function SignalCore({ portrait }: { portrait: string }) {
         {orbits.filter(orbit=>!orbit.front).map(orbit=><path key={orbit.key} data-orbit="back" d={orbit.path} fill="none" stroke={orbit.colour} strokeWidth="1" opacity=".35" strokeDasharray="3 5"/>)}
         {renderNodes(false)}
         {faces.map((face,i)=><path key={face.join('-')} d={line(face.map(v=>points[v]))+' Z'} fill={`url(#${id}-metal)`} fillOpacity={.34+i*.045} stroke="#a7e3da" strokeOpacity={.24+i*.045} strokeWidth="1"/>)}
-        <circle cx="208" cy="176" r="5" fill="#ebffbe"/>
+        <rect x="127" y="156" width="162" height="41" rx="9" fill="#102021" fillOpacity=".94" stroke="#93dcc6" strokeOpacity=".65"/>
+        <text className="signal-core-title" x="208" y="183" textAnchor="middle" fill="#edffef">E.T. AGENT</text>
         {orbits.filter(orbit=>orbit.front).map(orbit=><g key={orbit.key} data-orbit="front"><path d={orbit.path} fill="none" stroke={orbit.colour} strokeWidth="6" opacity=".15"/><path d={orbit.path} fill="none" stroke={orbit.colour} strokeWidth="1.8" opacity=".94"/></g>)}
         {renderNodes(true)}
       </svg>
       <span className="signal-axis" aria-hidden="true">XYZ / 03</span>
     </div>
-    <figcaption id="signal-caption" className="signal-caption">
-      <img src={portrait} alt="" width="58" height="58" fetchPriority="high"/>
-      <div><strong>Signal Core</strong><small>Use the arrow buttons to rotate.</small></div>
-      <div role="group" aria-label="Rotate Signal Core" className="signal-controls">
-        <button type="button" onClick={()=>setAngle(value=>value-turnStep)} aria-label="Rotate left">←</button>
-        <button type="button" onClick={()=>setAngle(value=>value+turnStep)} aria-label="Rotate right">→</button>
-        <button type="button" onClick={()=>setAngle(initialAngle)} aria-label="Reset rotation">↺</button>
+    <figcaption id={`${id}-caption`} className="signal-caption">
+      <div className="signal-credit">
+        <img src={portrait} alt="" width="58" height="58" fetchPriority="high"/>
+        <div><strong>E.T. Agent</strong><small>Fictional demo · no live tools</small></div>
       </div>
-      <output className="signal-reading" aria-live="polite">View: {((angle%360)+360)%360} degrees</output>
+      <div role="group" aria-label="Orbit controls" className="signal-controls">
+        {reduced
+          ? <small className="signal-motion-note">Rotation off</small>
+          : <button type="button" onClick={() => setRotating(value => !value)}>{rotating ? 'Pause' : 'Resume'}</button>}
+        <button type="button" onClick={() => { setRotating(false); setAngle(initialAngle) }} aria-label="Reset rotation">Reset</button>
+      </div>
+      <div className="signal-demo">
+        <div className="signal-demo-status">
+          <p ref={demoHeading} tabIndex={-1} aria-describedby={`${id}-description`} className="signal-demo-label"><span>{step === 0 ? 'DEMO' : `${step} / 4`}</span> {demo.label}</p>
+          <p id={`${id}-description`}>{demo.description}</p>
+        </div>
+        <div className="signal-demo-actions">
+          {step === 3 ? <>
+            <button type="button" className="signal-demo-reset" onClick={() => moveDemo(0)}>Cancel demo</button>
+            <button type="button" onClick={() => moveDemo(4)}>Approve in demo</button>
+          </> : <>
+            {demo.action && <button type="button" key={step} onClick={() => moveDemo(step + 1)}>{demo.action}</button>}
+            {step > 0 && <button type="button" className="signal-demo-reset" onClick={() => moveDemo(0)}>Restart demo</button>}
+          </>}
+        </div>
+      </div>
     </figcaption>
   </figure>
 }
