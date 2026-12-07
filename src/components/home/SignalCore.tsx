@@ -1,4 +1,5 @@
 import { useEffect, useId, useRef, useState } from 'react'
+import { createDemoSound } from './demo-sound'
 import './signal-core.css'
 
 type Point = [number, number, number]
@@ -49,6 +50,11 @@ export default function SignalCore({ portrait }: { portrait: string }) {
   const [visible, setVisible] = useState(false)
   const [pageVisible, setPageVisible] = useState(() => !document.hidden)
   const [step, setStep] = useState(0)
+  const [soundOn, setSoundOn] = useState(false)
+  const [soundUnavailable, setSoundUnavailable] = useState(false)
+  const sound = useRef<ReturnType<typeof createDemoSound> | null>(null)
+  const soundEnabled = useRef(false)
+  const demoPanel = useRef<HTMLDivElement>(null)
   const field = useRef<HTMLDivElement>(null)
   const demoHeading = useRef<HTMLParagraphElement>(null)
   const focusOnUpdate = useRef(false)
@@ -98,7 +104,58 @@ export default function SignalCore({ portrait }: { portrait: string }) {
     return () => cancelAnimationFrame(frame)
   }, [pageVisible, reduced, rotating, visible])
 
+  useEffect(() => {
+    const stop = () => sound.current?.stop()
+    const onVisibility = () => { if (document.hidden) stop() }
+    const onBackground = () => stop()
+    document.addEventListener('visibilitychange', onVisibility)
+    window.addEventListener('pagehide', onBackground)
+    window.addEventListener('blur', onBackground)
+
+    let observer: IntersectionObserver | undefined
+    if (demoPanel.current && typeof IntersectionObserver !== 'undefined') {
+      observer = new IntersectionObserver(([entry]) => { if (!entry.isIntersecting) stop() })
+      observer.observe(demoPanel.current)
+    }
+    return () => {
+      observer?.disconnect()
+      window.removeEventListener('blur', onBackground)
+      window.removeEventListener('pagehide', onBackground)
+      document.removeEventListener('visibilitychange', onVisibility)
+      soundEnabled.current = false
+      sound.current?.dispose()
+      sound.current = null
+    }
+  }, [])
+
+  function playDemoCue(cue: number) {
+    if (!soundEnabled.current) return
+    const player = sound.current ??= createDemoSound()
+    const canPlay = () => {
+      const rect = demoPanel.current?.getBoundingClientRect()
+      return soundEnabled.current && !document.hidden && Boolean(rect &&
+        rect.bottom > 0 && rect.top < window.innerHeight &&
+        rect.right > 0 && rect.left < window.innerWidth)
+    }
+    void player.play(cue, canPlay).then(result => {
+      if (result !== false || sound.current !== player || !soundEnabled.current) return
+      soundEnabled.current = false
+      setSoundOn(false)
+      setSoundUnavailable(true)
+    })
+  }
+
+  function toggleSound() {
+    const enabled = !soundEnabled.current
+    soundEnabled.current = enabled
+    setSoundOn(enabled)
+    if (enabled) playDemoCue(0)
+    else sound.current?.stop()
+  }
+
   function moveDemo(next: number) {
+    if (next === 0) sound.current?.stop()
+    else playDemoCue(next)
     focusOnUpdate.current = true
     setStep(next)
   }
@@ -166,7 +223,7 @@ export default function SignalCore({ portrait }: { portrait: string }) {
           : <button type="button" onClick={() => setRotating(value => !value)}>{rotating ? 'Pause' : 'Resume'}</button>}
         <button type="button" onClick={() => { setRotating(false); setAngle(initialAngle) }} aria-label="Reset rotation">Reset</button>
       </div>
-      <div className="signal-demo">
+      <div className="signal-demo" ref={demoPanel}>
         <div className="signal-demo-status">
           <p ref={demoHeading} tabIndex={-1} aria-describedby={`${id}-description`} className="signal-demo-label"><span>{step === 0 ? 'DEMO' : `${step} / 4`}</span> {demo.label}</p>
           <p id={`${id}-description`}>{demo.description}</p>
@@ -179,7 +236,18 @@ export default function SignalCore({ portrait }: { portrait: string }) {
             {demo.action && <button type="button" key={step} onClick={() => moveDemo(step + 1)}>{demo.action}</button>}
             {step > 0 && <button type="button" className="signal-demo-reset" onClick={() => moveDemo(0)}>Restart demo</button>}
           </>}
+          <button
+            type="button"
+            className="signal-demo-reset signal-demo-sound"
+            aria-pressed={soundOn}
+            aria-describedby={soundUnavailable ? `${id}-sound-unavailable` : undefined}
+            disabled={soundUnavailable}
+            onClick={toggleSound}
+          >
+            Demo sound <span aria-hidden="true">{soundOn ? 'On' : 'Off'}</span>
+          </button>
         </div>
+        {soundUnavailable && <p id={`${id}-sound-unavailable`} role="status">Sound unavailable. You can still use the demo.</p>}
       </div>
     </figcaption>
   </figure>

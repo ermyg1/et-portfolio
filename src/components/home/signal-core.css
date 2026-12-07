@@ -35,3 +35,8 @@
   .signal-credit{gap:6px}
   .signal-controls button{padding:5px 7px}
 }
+
+.signal-demo-actions .signal-demo-sound{display:inline-flex;align-items:center;justify-content:center;gap:.45em}
+.signal-demo-sound span{border:1px solid currentColor;border-radius:3px;padding:2px 4px;font-size:10px;text-transform:uppercase}
+.signal-demo-sound[aria-pressed="true"] span{background:#d8f8b1;color:#10201b;border-color:#d8f8b1}
+.signal-demo-actions .signal-demo-sound:disabled{cursor:default;background:#1b302d;color:#a7c5bb}
