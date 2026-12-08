@@ -1,8 +1,8 @@
-# Ermias Tadesse — Professional Portfolio
+# Ermias Tadesse Kifle — Professional Portfolio
 
-A responsive portfolio for selected software projects, website services and applied AI prototypes. Maintained by **Ermias Tadesse**.
+A responsive portfolio for selected software projects, website services and applied AI prototypes. Maintained by **Ermias Tadesse Kifle**.
 
-**Live:** [ermiastadesse.dev](https://ermiastadesse.dev/). The former .co.uk site redirects to the equivalent URL; the enquiry mailbox remains `hello@ermiastadesse.co.uk`.
+**Live:** [ermiastadesse.dev](https://ermiastadesse.dev/). The former .co.uk site redirects to the equivalent URL; the professional contact is `hello@ermiastadesse.dev`.
 
 ## Stack and structure
 

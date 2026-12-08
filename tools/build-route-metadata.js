@@ -3,8 +3,8 @@ import { readFileSync, writeFileSync } from 'node:fs';
 const origin = 'https://ermiastadesse.dev';
 const shell = readFileSync('dist/index.html', 'utf8');
 const routes = {
-  resume: ['Online CV | Ermias Tadesse', 'Online CV of Ermias Tadesse, independent software developer working across the web and applied AI.'],
-  blog: ['Blog | Ermias Tadesse', 'Writing by Ermias Tadesse on web development and applied AI.'],
+  resume: ['Online CV | Ermias Tadesse Kifle', 'Online CV of Ermias Tadesse Kifle, independent software developer working across the web and applied AI.'],
+  blog: ['Blog | Ermias Tadesse Kifle', 'Writing by Ermias Tadesse Kifle on web development and applied AI.'],
 };
 
 function replaceOnce(html, pattern, replacement) {

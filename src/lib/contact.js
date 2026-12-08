@@ -1,1 +1,1 @@
-export const EMAIL_ADDRESS = 'hello@ermiastadesse.co.uk'
+export const EMAIL_ADDRESS = 'hello@ermiastadesse.dev'

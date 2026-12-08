@@ -48,7 +48,7 @@ export default function Layout({ children }) {
       }
     }}>
       <div className="p-header-inner p-shell">
-        <Link className="p-brand" to="/" onClick={chooseLink} aria-label="ET. Ermias Tadesse, home"><span aria-hidden="true">ET<span>.</span></span><b aria-hidden="true">ERMIAS<br/>TADESSE</b></Link>
+        <Link className="p-brand" to="/" onClick={chooseLink} aria-label="ET. Ermias Tadesse Kifle, home"><span aria-hidden="true">ET<span>.</span></span><b aria-hidden="true">ERMIAS<br/>TADESSE KIFLE</b></Link>
         <button className="p-menu" type="button" ref={toggle} onClick={() => setOpened(value => !value)} aria-expanded={opened} aria-controls="portfolio-nav" aria-label={opened ? 'Close menu' : 'Open menu'}>{opened ? <X aria-hidden="true"/> : <Menu aria-hidden="true"/>}</button>
         <nav aria-label="Main navigation" className={`p-nav ${opened ? 'p-nav--open' : ''}`} id="portfolio-nav">
           {sections.map(([hash, title]) => <Link key={hash} to={{ pathname: '/', hash }} onClick={chooseLink}>{title}</Link>)}

@@ -118,7 +118,7 @@ export default function HomePage() {
         <div className="p-about-links"><Link className="p-text-link" to="/resume">Read my CV <ArrowRight size={17} aria-hidden="true"/></Link><a className="p-text-link" href="https://github.com/ermyg1">Browse GitHub <ArrowUpRight size={17} aria-hidden="true"/></a></div>
       </div>
       <div id="skills" tabIndex={-1} className="p-skill-pane">
-        <div className="p-profile"><img src={portrait} alt="Ermias Tadesse" width="72" height="88" loading="lazy"/><span><strong>Ermias Tadesse</strong><small>Independent developer · London, UK</small></span></div>
+        <div className="p-profile"><img src={portrait} alt="Ermias Tadesse Kifle" width="72" height="88" loading="lazy"/><span><strong>Ermias Tadesse Kifle</strong><small>Independent developer · London, UK</small></span></div>
         <p className="p-tag">TOOLS BY PROJECT</p>
         <div><span>Web interfaces</span><b>React · TypeScript · HTML/CSS</b></div>
         <div><span>Website delivery</span><b>WordPress · PHP · hosting</b></div>

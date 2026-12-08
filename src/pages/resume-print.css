@@ -1,6 +1,16 @@
+.resume-options { display: flex; flex-wrap: wrap; gap: .75rem; align-items: stretch; }
+.resume-options .resume-download { justify-content: flex-start; text-align: left; flex: 1 1 205px; }
+.resume-download svg { flex: none; }
+.resume-download strong, .resume-download span span { display: block; }
+.resume-download span span { font-size: .85em; }
+.resume-page :is(a, button):focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+@media (max-width: 480px) {
+  .resume-options > * { flex: 1 1 100%; }
+}
+
 /* Print the approved online CV itself, without navigation or legacy PDF assets. */
 @media print {
-  @page { margin: 12mm; }
+  @page { size: A4; margin: 10mm 12mm; }
 
   .p-layout:has(.resume-page),
   body:has(.resume-page) {
@@ -10,7 +20,7 @@
   }
 
   .p-layout:has(.resume-page) > :is(.p-header,.p-footer,.p-skip),
-  .resume-page .resume-print-button,
+  .resume-page .resume-actions,
   .resume-page h2 svg {
     display: none !important;
   }
@@ -30,21 +40,30 @@
     text-shadow: none !important;
   }
 
-  .resume-page { font-size: 10pt; line-height: 1.36; }
-  .resume-page h1 { font-size: 22pt; }
-  .resume-page h2 { font-size: 14pt; break-after: avoid; margin-bottom: 2mm !important; }
+  .resume-page { font-size: 10pt; line-height: 1.28; }
+  .resume-page h1 { font-size: 22pt; line-height: 1.1; }
+  .resume-page h2 { font-size: 13pt; line-height: 1.2; break-after: avoid; margin-bottom: 1.5mm !important; }
   .resume-page h3 { font-size: 11pt; break-after: avoid; }
-  .resume-page nav { gap: 2mm 4mm; font-size: 9pt; }
+  .resume-page nav { gap: 1mm 3mm; font-size: 8pt; }
   .resume-page nav a { text-decoration: underline; overflow-wrap: anywhere; }
   .resume-page nav a::after { content: " (" attr(href) ")"; }
   .resume-page .mb-8 { margin-bottom: 4mm !important; }
   .resume-page .mb-6, .resume-page .mb-4 { margin-bottom: 2mm !important; }
-  .resume-page .space-y-12 > :not([hidden]) ~ :not([hidden]) { margin-top: 4mm !important; }
+  .resume-page .space-y-12 > :not([hidden]) ~ :not([hidden]) { margin-top: 2.5mm !important; }
   .resume-page .space-y-6 > :not([hidden]) ~ :not([hidden]) { margin-top: 1.5mm !important; }
 
+  .resume-page .p-eyebrow { display: none !important; }
+  .resume-page .mt-2, .resume-page .mt-4 { margin-top: 1mm !important; }
+  .resume-page .space-y-1 > :not([hidden]) ~ :not([hidden]),
+  .resume-page .space-y-2 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.75mm !important; }
+
+  .resume-page .resume-card::after { content: none !important; }
   .resume-page .resume-card {
+    overflow: visible !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
     break-inside: avoid;
-    padding: 1.5mm 0 !important;
+    padding: 1mm 0 !important;
     border: 0 !important;
     border-top: 1px solid #aaa !important;
     border-radius: 0 !important;
