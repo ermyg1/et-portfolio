@@ -45,8 +45,9 @@ const demoSteps = [
 
 export default function SignalCore({ portrait }: { portrait: string }) {
   const [angle, setAngle] = useState(initialAngle)
-  const [rotating, setRotating] = useState(true)
-  const [reduced, setReduced] = useState(false)
+  const [motion, setMotion] = useState<'system' | 'play' | 'pause'>('system')
+  const [reduced, setReduced] = useState(() => window.matchMedia('(prefers-reduced-motion: reduce)').matches)
+  const rotating = motion === 'play' || (motion === 'system' && !reduced)
   const [visible, setVisible] = useState(false)
   const [pageVisible, setPageVisible] = useState(() => !document.hidden)
   const [step, setStep] = useState(0)
@@ -65,21 +66,39 @@ export default function SignalCore({ portrait }: { portrait: string }) {
     const media = window.matchMedia('(prefers-reduced-motion: reduce)')
     const syncMotion = () => {
       setReduced(media.matches)
-      if (media.matches) setAngle(initialAngle)
+      if (media.matches) {
+        setMotion('system')
+        setAngle(initialAngle)
+      }
     }
     const syncVisibility = () => setPageVisible(!document.hidden)
     syncMotion()
     syncVisibility()
-    media.addEventListener('change', syncMotion)
+    if (media.addEventListener) media.addEventListener('change', syncMotion)
+    else media.addListener?.(syncMotion)
     document.addEventListener('visibilitychange', syncVisibility)
     return () => {
-      media.removeEventListener('change', syncMotion)
+      if (media.removeEventListener) media.removeEventListener('change', syncMotion)
+      else media.removeListener?.(syncMotion)
       document.removeEventListener('visibilitychange', syncVisibility)
     }
   }, [])
 
   useEffect(() => {
-    if (!field.current || typeof IntersectionObserver === 'undefined') return
+    if (!field.current) return
+    if (typeof IntersectionObserver === 'undefined') {
+      const update = () => {
+        const rect = field.current?.getBoundingClientRect()
+        setVisible(Boolean(rect && rect.bottom > 0 && rect.top < window.innerHeight))
+      }
+      update()
+      window.addEventListener('scroll', update, { passive: true })
+      window.addEventListener('resize', update)
+      return () => {
+        window.removeEventListener('scroll', update)
+        window.removeEventListener('resize', update)
+      }
+    }
     const observer = new IntersectionObserver(([entry]) => {
       setVisible(entry.isIntersecting)
     })
@@ -88,7 +107,7 @@ export default function SignalCore({ portrait }: { portrait: string }) {
   }, [])
 
   useEffect(() => {
-    if (!rotating || reduced || !visible || !pageVisible) return
+    if (!rotating || !visible || !pageVisible) return
     let frame = 0
     let last: number | undefined
     const advance = (now: number) => {
@@ -102,7 +121,7 @@ export default function SignalCore({ portrait }: { portrait: string }) {
     }
     frame = requestAnimationFrame(advance)
     return () => cancelAnimationFrame(frame)
-  }, [pageVisible, reduced, rotating, visible])
+  }, [pageVisible, rotating, visible])
 
   useEffect(() => {
     const stop = () => sound.current?.stop()
@@ -225,10 +244,9 @@ export default function SignalCore({ portrait }: { portrait: string }) {
         <div><strong>E.T. Agent</strong><small>Fictional demo · no live tools</small></div>
       </div>
       <div role="group" aria-label="Orbit controls" className="signal-controls">
-        {reduced
-          ? <small className="signal-motion-note">Rotation off</small>
-          : <button type="button" onClick={() => setRotating(value => !value)}>{rotating ? 'Pause' : 'Resume'}</button>}
-        <button type="button" onClick={() => { setRotating(false); setAngle(initialAngle) }} aria-label="Reset rotation">Reset</button>
+        {reduced && motion === 'system' && <small className="signal-motion-note">Rotation off</small>}
+        <button type="button" aria-label={rotating ? 'Pause rotation' : 'Play rotation'} onClick={() => setMotion(rotating ? 'pause' : 'play')}>{rotating ? 'Pause' : 'Play'}</button>
+        <button type="button" onClick={() => { setMotion('pause'); setAngle(initialAngle) }} aria-label="Reset rotation">Reset</button>
       </div>
       <div className="signal-demo" ref={demoPanel}>
         <div className="signal-demo-status">
@@ -246,6 +264,7 @@ export default function SignalCore({ portrait }: { portrait: string }) {
           <button
             type="button"
             className="signal-demo-reset signal-demo-sound"
+            title="Play the startup music and enable demo tones"
             aria-pressed={soundOn}
             aria-describedby={soundIssue ? `${id}-sound-unavailable` : undefined}
             disabled={soundIssue === 'unsupported'}

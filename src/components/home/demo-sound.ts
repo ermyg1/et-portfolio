@@ -27,8 +27,8 @@ function createStartupTheme(engine: AudioContext, origin: number, onEnd: () => v
   // Stereo-independent, centred midrange: recognisable even on a phone speaker.
   // Whole-score rise and fade, independent of the brief cue-ducking envelope.
   output.gain.setValueAtTime(0, origin)
-  output.gain.linearRampToValueAtTime(.52, origin + 1)
-  output.gain.setValueAtTime(.52, origin + 3.4)
+  output.gain.linearRampToValueAtTime(1.25, origin + 1)
+  output.gain.setValueAtTime(1.25, origin + 3.4)
   output.gain.linearRampToValueAtTime(0, origin + themeDuration)
   ducking.gain.setValueAtTime(1, origin)
 
@@ -132,7 +132,7 @@ export function createDemoSound(onInterrupted: () => void = () => {}, timeoutMs 
   }
 
   async function play(cue: number, canPlay: () => boolean): Promise<Playback> {
-    if (cue === 1) stop()
+    if (cue === 0 || cue === 1) stop()
     else { sequence++; cancelResume?.(); clearCue() }
     const ticket = sequence
     if (!canPlay()) return 'cancelled'
@@ -163,10 +163,10 @@ export function createDemoSound(onInterrupted: () => void = () => {}, timeoutMs 
       }
 
       const bus = engine.createGain()
-      bus.gain.value = .65
+      bus.gain.value = .95
       bus.connect(engine.destination)
       const start = engine.currentTime + .015
-      if (cue === 1) {
+      if (cue === 0 || cue === 1) {
         const startup = createStartupTheme(engine, start, () => { if (theme === startup) theme = undefined })
         theme = startup
       }

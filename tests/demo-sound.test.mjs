@@ -71,13 +71,13 @@ function fixture(...plans) {
 
 const inView = () => true
 
-test('a gesture resumes suspended audio synchronously and queues one cue', async () => {
+test('a gesture resumes suspended audio synchronously and starts the theme and opt-in cue', async () => {
   const { engines } = fixture('suspended')
   const player = createDemoSound()
   const attempt = player.play(0, inView)
   assert.equal(engines[0].resumes, 1)
   assert.equal(await attempt, 'played')
-  assert.equal(engines[0].connected.size, 1)
+  assert.equal(engines[0].connected.size, 2)
   player.dispose()
 })
 
@@ -93,7 +93,7 @@ for (const failure of ['constructor-error', 'reject', 'interrupt', 'pending']) {
     assert.equal(await player.play(0, inView), 'played')
     const recovered = engines.at(-1)
     engines[0].release?.()
-    assert.equal(recovered.connected.size, 1)
+    assert.equal(recovered.connected.size, 2)
     assert.equal(engines.filter(engine => engine.connected.size).length, 1)
     player.dispose()
   })
@@ -157,5 +157,21 @@ test('missing Web Audio is distinct from recoverable failure; older compatible A
   assert.equal(await player.play(1, inView), 'unsupported')
   globalThis.window = { webkitAudioContext: Engine }
   assert.equal(await player.play(1, inView), 'played')
+  player.dispose()
+})
+
+test('sound opt-in starts music immediately and Run demo replaces it without overlap', async () => {
+  const { engines } = fixture()
+  const player = createDemoSound()
+  assert.equal(engines.length, 0)
+  assert.equal(await player.play(0, inView), 'played')
+  const engine = engines[0]
+  assert.equal(engine.connected.size, 2)
+  const first = [...engine.connected]
+  assert.equal(await player.play(1, inView), 'played')
+  assert.equal(engine.connected.size, 2)
+  assert.ok(first.every(node => !engine.connected.has(node)))
+  player.stop()
+  assert.equal(engine.connected.size, 0)
   player.dispose()
 })
